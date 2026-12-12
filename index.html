@@ -7,11 +7,22 @@
   <title>Rohit & Lata — Wedding Invitation</title>
   <meta name="description" content="You are warmly invited to the wedding of Rohit & Lata.">
   <meta name="theme-color" content="#5E0F1C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235E0F1C'/%3E%3Ctext x='32' y='47' font-size='40' text-anchor='middle' fill='%23E2B964'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Rohit &amp; Lata — Wedding Invitation">
+  <meta property="og:description" content="You are warmly invited to the wedding of Rohit &amp; Lata.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rohit-and-lata-wedding.rahulbisht0968.workers.dev/">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;600&family=Poppins:wght@300;400;500&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;600&family=Poppins:wght@300;400;500&display=swap"
+      rel="stylesheet">
+  </noscript>
   <style>
     :root {
       --ivory: #FBF6EA;
@@ -1044,7 +1055,7 @@
       overflow: hidden;
       border: 1px solid var(--gold);
       border-radius: 8px;
-      background: var(--ivory)
+      background: var(--maroon)
     }
 
     .poster>img {
@@ -1052,7 +1063,13 @@
       width: 100%;
       height: auto;
       min-height: 50cqw;
-      background: var(--cream)
+      background: var(--cream);
+      opacity: 0;
+      transition: opacity .35s ease
+    }
+
+    .poster>img.ld {
+      opacity: 1
     }
 
     .poster .pfb {
@@ -2074,6 +2091,18 @@
 </head>
 
 <body>
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:200;overflow:auto;background:#FBF6EA;color:#2B1B1B;padding:28px 22px;text-align:center;font-family:Georgia,serif;line-height:1.7">
+      <h1 style="color:#5E0F1C">Rohit &amp; Lata — Wedding Invitation</h1>
+      <p>20–21 February 2027</p>
+      <p>Bisht Residence, Kathghariya, Khempur, Uttarakhand 263139<br>
+        The Grand Lawn, Mussoorie Road, Dehradun, Uttarakhand<br>
+        Rawat Marriage Garden, Peerumdara, Gumanpur<br>
+        Sindoor Banquet Hall, Block Chauraha, near Kathgaria Chauraha, Haldwani</p>
+      <p>WhatsApp: <a href="https://wa.me/919411197602">+91 94111 97602</a></p>
+      <p>Please enable JavaScript to see the full invitation.</p>
+    </div>
+  </noscript>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
@@ -2357,7 +2386,7 @@
           sangeet: ["2027-02-21T14:00", "2027-02-21T17:00"],
           reception: ["2027-02-21T19:00", "2027-02-21T22:00"]
         },
-        weddingDate: "2027-02-20T10:00:00+05:30", testSeconds: 100, whatsapp: "9411197602",
+        weddingDate: "2027-02-20T10:00:00+05:30", testSeconds: 100, whatsapp: "919411197602",
         photosLink: "https://photos.google.com/share/AF1QipOYemDFEddF7prIeV3qM2GToUTRa7ZHZy3bWBpoZSBdIrfvsySOpVbHDrOwPJFMVA?key=UHptUEVKd0d5R3FiYkljYWRwM2Z5cDZ2RzZaejN3", photosQr: "images/Google photos QR.png", music: "music/song.mp3",
         kidsText: d("Mere mama ki shaadi mein zaroor zaroor aana!", "मेरे मामा की शादी में ज़रूर ज़रूर आना!"),
         events: [
@@ -2380,11 +2409,13 @@
     const sd = o => ({ en: o.en.split(', ')[1] || o.en, hi: o.hi.split(', ')[1] || o.hi });
     const VM = { en: "View location on Google Maps", hi: "Google Maps पर स्थान देखें" }, AT = { en: "At", hi: "स्थान" };
     let lang = 'en';
+    const idle = f => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 200));
 
     const pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#5E0F1C"/></svg>';
+    const posterUrl = e => e.img || `images/${e.scene}.png`;
     const poster = e => {
       const w = o => { const a = o.en.split(', '), b = o.hi.split(', '); return { en: `${a[1] || a[0]} | ${a[0]}`, hi: `${b[1] || b[0]} | ${b[0]}` } };
-      return `<div class="poster"><div class="pc"><div class="pg">॥ श्री गणेशाय नमः ॥</div>${X(e.name, 'h4')}${X(e.note, 'p', 'tg')}${X(w(e.date), 'div', 'pd')}<div class="prow">${X(e.time, 'span', 'pm')}<span class="dm">❖</span>${X(AT, 'span', 'pa')}${X(e.venue, 'span', 'pv')}</div></div><img src="${esc(e.img || `images/${e.scene}.png`)}" alt="${esc(e.name.en)}" loading="lazy" decoding="async"><div class="pfb"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mari"/></svg></div><a class="map" href="${esc(gm(e.map))}" target="_blank" rel="noopener">${pin}${X(VM)}</a></div>`
+      return `<div class="poster"><div class="pc"><div class="pg">॥ श्री गणेशाय नमः ॥</div>${X(e.name, 'h4')}${X(e.note, 'p', 'tg')}${X(w(e.date), 'div', 'pd')}<div class="prow">${X(e.time, 'span', 'pm')}<span class="dm">❖</span>${X(AT, 'span', 'pa')}${X(e.venue, 'span', 'pv')}</div></div><img src="${esc(posterUrl(e))}" alt="${esc(e.name.en)}" decoding="async"><div class="pfb"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mari"/></svg></div><a class="map" href="${esc(gm(e.map))}" target="_blank" rel="noopener">${pin}${X(VM)}</a></div>`
     };
 
     const fitPoster = p => {
@@ -2410,7 +2441,7 @@
     if (ENV.photosLink) $('#driveBtn').href = ENV.photosLink; else $('#memories').style.display = 'none';
     const qr = $('#qr'), qi = $('img', qr); qi.addEventListener('error', () => qr.classList.add('nf')); if (ENV.photosQr) qi.src = ENV.photosQr; else qr.classList.add('nf');
     [['#hdDay', ENV.heart.day], ['#hdMonth', ENV.heart.month]].forEach(([s, o]) => { $(s).textContent = o.en; $(s).dataset.hi = o.hi });
-    $('#kids').innerHTML = `<div class="say tx" data-hi="${esc(ENV.kidsText.hi)}">${esc(ENV.kidsText.en)}</div><div class="row">${KIDS.map((s, i) => `<div class="kid" style="--i:${i};--fx:${i < 2 ? '-75vw' : '75vw'}">${s}</div>`).join('')}</div>`;
+    idle(() => { $('#kids').innerHTML = `<div class="say tx" data-hi="${esc(ENV.kidsText.hi)}">${esc(ENV.kidsText.en)}</div><div class="row">${KIDS.map((s, i) => `<div class="kid" style="--i:${i};--fx:${i < 2 ? '-75vw' : '75vw'}">${s}</div>`).join('')}</div>`; reg($('#kids')) });
     $$('.guest').forEach(g => g.innerHTML = KIDS[+g.dataset.k || 0]);
     const famHtml = (n, ls) => '<svg class="fm" aria-hidden="true"><use href="#mari"/></svg>' + X(n, 'div', 'fn') + ls.map(l => `<div class="lin">${X(l.label, 'div', 'lb')}${X(l.names, 'div', 'ln')}</div>`).join('');
     $('#famCard').innerHTML = famHtml(ENV.groom, ENV.lineage); $('#brideCard').innerHTML = famHtml(ENV.bride, ENV.brideLineage);
@@ -2487,12 +2518,12 @@
       const s = $('.slot', a); if (!s || s.dataset.m) return; s.dataset.m = 1; s.innerHTML = poster(ENV.events[+a.dataset.i]); const pp = $('.poster', s);
       $$('img', s).forEach(im => {
         im.addEventListener('error', () => { im.remove(); pp.classList.add('nf'); fitPoster(pp) });
-        im.addEventListener('load', () => { fitPoster(pp); shadeCheck(im, pp) });
-        if (im.complete && im.naturalWidth) { fitPoster(pp); shadeCheck(im, pp) }
+        im.addEventListener('load', () => { im.classList.add('ld'); fitPoster(pp); shadeCheck(im, pp) });
+        if (im.complete && im.naturalWidth) { im.classList.add('ld'); fitPoster(pp); shadeCheck(im, pp) }
       });
       reg(s); fitPoster(pp)
     };
-    const setOpen = (a, o) => { a.classList.toggle('open', o); $('button', a).setAttribute('aria-expanded', o); if (o) mountEv(a) };
+    const setOpen = (a, o) => { a.classList.toggle('open', o); const bt = $('button', a); bt.setAttribute('aria-expanded', o); bt.setAttribute('aria-label', (o ? 'Close ' : 'Open ') + ENV.events[+a.dataset.i].name.en + ' event'); if (o) mountEv(a) };
     $('#elist').addEventListener('click', e => {
       const tb = e.target.closest('.calbtn'); if (tb) { askCal([ENV.events[+tb.closest('.calrow').dataset.i]]); return }
       const pt = e.target.closest('.env.open .poster');
@@ -2505,15 +2536,29 @@
     refreshDone(); setInterval(refreshDone, 10000);
     const mio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { mountEv(en.target); mio.unobserve(en.target) } }), { rootMargin: '400px' });
     $$('.env.open').forEach(a => mio.observe(a));
+    const pfDone = new Set(), pfKeep = [], pfQ = [];
+    const pfOne = (e, next) => {
+      const u = posterUrl(e); if (pfDone.has(u)) { next && next(); return }
+      pfDone.add(u); const im = new Image(); pfKeep.push(im);
+      im.onload = im.onerror = () => { next && next() }; im.src = u
+    };
+    const pfRun = () => { const e = pfQ.shift(); if (e) pfOne(e, pfRun) };
+    $('#elist').addEventListener('pointerdown', ev => { const b = ev.target.closest('.env>button'); if (b) pfOne(ENV.events[+b.parentElement.dataset.i]) });
+    (() => {
+      const cn = navigator.connection;
+      if (cn && (cn.saveData || /^(slow-2g|2g)$/.test(cn.effectiveType))) return;
+      const eo = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { eo.disconnect(); pfQ.push(...ENV.events); pfRun() } }, { rootMargin: '600px' });
+      eo.observe($('#events'))
+    })();
 
-    (function () {
+    idle(function () {
       const g = $('#garlands'), n = innerWidth < 600 ? 9 : 16;
       for (let k = 0; k < n; k++) {
         const s = document.createElement('div'); s.className = 'garland'; const len = 2 + Math.round(Math.abs(Math.sin(k * 1.7)) * 2) + (k % 2 ? 1 : 0), m = 11 + (k % 3) * 2;
         s.style.cssText = `left:${(k + .5) / n * 100}%;--m:${m}px;--t:${4 + (k % 5) * .7}s;animation-delay:${-k * .6}s`;
         s.innerHTML = '<i></i>'.repeat(len) + '<i style="width:16px;height:16px;background:radial-gradient(circle at 35% 35%,#FF9D5C,#C9360F)"></i>'; g.appendChild(s)
       }
-    })();
+    });
     new IntersectionObserver(es => document.body.classList.toggle('hero-off', !es[0].isIntersecting)).observe($('#hero'));
 
     function sidePetals(n, fast) {
@@ -2522,7 +2567,7 @@
         p.style.cssText = `${left ? 'left' : 'right'}:${Math.random() * (innerWidth < 600 ? 7 : 9)}%;--s:${8 + Math.random() * 8}px;--d:${(fast ? 5 : 12) + Math.random() * (fast ? 5 : 10)}s;--delay:${-Math.random() * (fast ? 8 : 20)}s;--x:${(left ? -1 : 1) * (6 + Math.random() * 28)}px`; box.appendChild(p)
       }
     }
-    sidePetals(innerWidth < 600 ? 8 : 14, false);
+    idle(() => sidePetals(innerWidth < 600 ? 8 : 14, false));
 
     const cEl = $('#count');
     let targetMs = ENV.testSeconds ? 0 : +new Date(ENV.weddingDate), wasPositive = false;
@@ -2662,13 +2707,16 @@
       $('#revealBtn').addEventListener('click', () => { wrap.classList.add('scratching'); finish() });
       addEventListener('resize', () => { if (!done && wrap.clientWidth !== lastW) foil() });
       new IntersectionObserver(es => es.forEach(e => wrap.classList.toggle('vis', e.isIntersecting))).observe(wrap);
-      foil(); flowers(14, false)
+      foil(); idle(() => flowers(14, false))
     })();
 
     $('#rsvp').addEventListener('submit', e => {
       e.preventDefault();
       const hi = lang === 'hi', msg = hi ? `नमस्ते! 🙏\nनाम: ${$('#gn').value}\nउत्तर: ${$('#gc').value}\n\nआशीर्वाद: ${$('#gm').value || 'बहुत-बहुत बधाई!'}` : `Namaste! 🙏\nName: ${$('#gn').value}\nRSVP: ${$('#gc').value}\n\nBlessing: ${$('#gm').value || 'Congratulations!'}`;
-      $('#thanks').style.display = 'block'; window.open(`https://wa.me/${ENV.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener')
+      const url = `https://wa.me/${ENV.whatsapp}?text=${encodeURIComponent(msg)}`, w = window.open(url, '_blank'), old = $('#thanksFb'), th = $('#thanks');
+      if (old) old.remove();
+      if (w) { try { w.opener = null } catch (_) { } th.style.display = 'block' }
+      else { th.style.display = 'none'; th.insertAdjacentHTML('afterend', `<div class="thanks" id="thanksFb" style="display:block">${hi ? 'व्हाट्सऐप नहीं खुला। ' : 'WhatsApp did not open. '}<a href="${esc(url)}" target="_blank" rel="noopener">${hi ? 'संदेश भेजने के लिए यहाँ टैप करें' : 'Tap here to send your message'}</a></div>`) }
     });
   </script>
 </body>
