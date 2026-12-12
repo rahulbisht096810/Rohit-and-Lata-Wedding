@@ -1100,7 +1100,7 @@
       left: 0;
       right: 0;
       top: 0;
-      padding: 4.8cqw 13cqw 0;
+      padding: calc(4.8cqw*var(--sp, 1)) 13cqw 0;
       text-align: center;
       font-size: calc(1cqw*var(--k, 1));
       color: var(--maroon);
@@ -1141,12 +1141,12 @@
       font-size: 3.5em;
       line-height: 1.25;
       color: #6b3a2a;
-      margin: .45em 0 0
+      margin: calc(.45em*var(--sp, 1)) 0 0
     }
 
     .pc .pd {
       display: inline-block;
-      margin-top: .8em;
+      margin-top: calc(.8em*var(--sp, 1));
       padding: .45em 1.4em;
       background: linear-gradient(135deg, var(--maroon), var(--maroon-2));
       border: 1px solid var(--gold);
@@ -1157,7 +1157,7 @@
     }
 
     .pc .prow {
-      margin-top: 2.6em;
+      margin-top: calc(2.6em*var(--sp, 1));
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -2418,11 +2418,33 @@
       return `<div class="poster"><div class="pc"><div class="pg">॥ श्री गणेशाय नमः ॥</div>${X(e.name, 'h4')}${X(e.note, 'p', 'tg')}${X(w(e.date), 'div', 'pd')}<div class="prow">${X(e.time, 'span', 'pm')}<span class="dm">❖</span>${X(AT, 'span', 'pa')}${X(e.venue, 'span', 'pv')}</div></div><img src="${esc(posterUrl(e))}" alt="${esc(e.name.en)}" decoding="async"><div class="pfb"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mari"/></svg></div><a class="map" href="${esc(gm(e.map))}" target="_blank" rel="noopener">${pin}${X(VM)}</a></div>`
     };
 
+    /* Each poster image has its own blank header (where the text goes). hdrOf() measures where the artwork really starts
+       (as a fraction of the image height), so the text never runs into the picture. Posters whose header is 30%+ keep the old 30% rule. */
+    function hdrOf(im) {
+      try {
+        const w = 80, h = 240, c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
+        x.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * .5, 0, 0, w, h);
+        const d = x.getImageData(0, 0, w, h).data, c0 = Math.floor(w * .3), c1 = Math.ceil(w * .7), n = c1 - c0, ref = [0, 0, 0];
+        for (let y = 4; y < 20; y++)for (let q = c0; q < c1; q++) { const i = (y * w + q) * 4; ref[0] += d[i]; ref[1] += d[i + 1]; ref[2] += d[i + 2] }
+        for (let j = 0; j < 3; j++)ref[j] /= 16 * n;
+        for (let y = Math.floor(h * .24); y < h; y++) {
+          let s = 0; for (let q = c0; q < c1; q++) { const i = (y * w + q) * 4; s += Math.abs(d[i] - ref[0]) + Math.abs(d[i + 1] - ref[1]) + Math.abs(d[i + 2] - ref[2]) }
+          if (s / (3 * n) > 28) { const f = (y / h) * .5; return f > .15 && f < .45 ? Math.min(.3, f - .012) : null }
+        }
+      } catch (_) { } return null
+    }
     const fitPoster = p => {
-      const pc = $('.pc', p); if (!pc) return; const H = p.clientHeight * .3; if (!H) return; let k = 1; pc.style.setProperty('--k', k);
+      const pc = $('.pc', p); if (!pc) return; const H = p.clientHeight * (p._hdr || .3); if (!H) return; let k = 1, sp = 1; pc.style.setProperty('--k', k); pc.style.setProperty('--sp', sp);
+      if (p._hdr && p._hdr < .3) { /* short header: tighten the spacing and the text together */
+        while (pc.offsetHeight > H && sp > .3) { sp = +(sp - .1).toFixed(2); pc.style.setProperty('--sp', sp) }
+        while (pc.offsetHeight > H && k > .5) { k = +(k - .04).toFixed(2); pc.style.setProperty('--k', k) }
+        return
+      }
       while (pc.offsetHeight > H && k > .5) { k = +(k - .04).toFixed(2); pc.style.setProperty('--k', k) }
     };
     const fitAll = () => $$('.poster').forEach(fitPoster);
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitAll);
     function shadeCheck(im, p) {
       try {
         const w = 24, h = 8, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
@@ -2518,8 +2540,8 @@
       const s = $('.slot', a); if (!s || s.dataset.m) return; s.dataset.m = 1; s.innerHTML = poster(ENV.events[+a.dataset.i]); const pp = $('.poster', s);
       $$('img', s).forEach(im => {
         im.addEventListener('error', () => { im.remove(); pp.classList.add('nf'); fitPoster(pp) });
-        im.addEventListener('load', () => { im.classList.add('ld'); fitPoster(pp); shadeCheck(im, pp) });
-        if (im.complete && im.naturalWidth) { im.classList.add('ld'); fitPoster(pp); shadeCheck(im, pp) }
+        im.addEventListener('load', () => { im.classList.add('ld'); pp._hdr = hdrOf(im); fitPoster(pp); shadeCheck(im, pp) });
+        if (im.complete && im.naturalWidth) { im.classList.add('ld'); pp._hdr = hdrOf(im); fitPoster(pp); shadeCheck(im, pp) }
       });
       reg(s); fitPoster(pp)
     };
