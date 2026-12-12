@@ -2382,20 +2382,22 @@
           suwal: ["2027-02-20T13:00", "2027-02-20T15:00"],
           mehendi: ["2027-02-20T15:30", "2027-02-20T18:00"],
           baraatGo: ["2027-02-20T19:00", "2027-02-20T20:30"],
+          wedding: ["2027-02-21T03:00", "2027-02-21T06:00"],
           baraatBack: ["2027-02-21T09:00", "2027-02-21T10:30"],
           sangeet: ["2027-02-21T14:00", "2027-02-21T17:00"],
           reception: ["2027-02-21T19:00", "2027-02-21T22:00"]
         },
-        weddingDate: "2027-02-20T10:00:00+05:30", testSeconds: 100, whatsapp: "919411197602",
+        calLabel: { wedding: d("Lagan Muhurat", "लग्न मुहूर्त") },
+        weddingDate: "2027-02-21T10:00:00+05:30", testSeconds: 100, whatsapp: "919411197602",
         photosLink: "https://photos.google.com/share/AF1QipOYemDFEddF7prIeV3qM2GToUTRa7ZHZy3bWBpoZSBdIrfvsySOpVbHDrOwPJFMVA?key=UHptUEVKd0d5R3FiYkljYWRwM2Z5cDZ2RzZaejN3", photosQr: "images/Google photos QR.png", music: "music/song.mp3",
         kidsText: d("Mere mama ki shaadi mein zaroor zaroor aana!", "मेरे मामा की शादी में ज़रूर ज़रूर आना!"),
         events: [
           ev("haldi", d("Haldi", "हल्दी"), SAT, MOR, BR, d("Wear yellow or something you can play in.", "पीले रंग के या रंग खेलने लायक कपड़े पहनकर आइए।"), true),
           ev("ganesh", d("Ganesh Pooja", "गणेश पूजा"), SAT, MOR, BR, d("Seeking Lord Ganesha's blessings before the celebrations begin.", "उत्सव आरंभ होने से पहले भगवान गणेश का आशीर्वाद लेने हेतु।")),
           ev("suwal", d("Suwal Puthayi", "सुआल पथाई"), SAT, AFT, BR, d("A traditional Kumaoni ceremony.", "एक पारंपरिक कुमाऊँनी रस्म।")),
-          ev("mehendi", d("Mehendi", "मेहंदी"), SAT, AFT, LAWN, d("Henna for the groom, with music and good company.", "दूल्हे की मेहंदी, संगीत और अपनों का साथ।")),
+          ev("mehendi", d("Mehendi", "मेहंदी"), SAT, AFT, BR, d("Henna for the groom, with music and good company.", "दूल्हे की मेहंदी, संगीत और अपनों का साथ।")),
           ev("baraatGo", d("Baraat Departure", "बारात प्रस्थान"), SAT, EVE, BR, d("Traditional attire is requested.", "कृपया पारंपरिक परिधान पहनें।")),
-          ev("wedding", d("Wedding", "विवाह"), SAT, EVE, RAW, d("The wedding ceremony.", "विवाह संस्कार।")),
+          ev("wedding", d("Wedding", "विवाह"), SUN, d("Lagan Muhurat", "लग्न मुहूर्त"), RAW, d("The wedding ceremony.", "विवाह संस्कार।")),
           ev("baraatBack", d("Baraat Return", "बारात वापसी"), SUN, MOR, BR, d("Welcoming the bride home.", "दुल्हन का घर में स्वागत।")),
           ev("sangeet", d("Mahila Sangeet", "महिला संगीत"), SUN, AFT, SIN, d("An afternoon of songs and dance with the ladies of the family.", "परिवार की महिलाओं के साथ गीत और नृत्य की एक दोपहर।")),
           ev("reception", d("Reception", "रिसेप्शन"), SUN, EVE, SIN, d("Cocktail attire.", "कॉकटेल परिधान।"))]
@@ -2480,7 +2482,7 @@
     const icsFold = l => { const te = new TextEncoder(); let out = '', cur = '', n = 0; for (const ch of l) { const b = te.encode(ch).length; if (n + b > 73) { out += cur + '\r\n '; cur = ''; n = 1 } cur += ch; n += b } return out + cur };
     const calInfo = (e, l) => {
       const t = ENV.calTimes[e.scene], st = s => s.replace(/[-:]/g, '') + '00';
-      return { s: st(t[0]), e: st(t[1]), title: `${e.name[l]} · ${nm(l)}`, loc: `${e.venue[l]}, ${e.address[l]}`, desc: `${e.note[l]}\n${gm(e.map)}` }
+      return { s: st(t[0]), e: st(t[1]), title: `${e.name[l]} · ${nm(l)}`, loc: `${e.venue[l]}, ${e.address[l]}`, desc: `${ENV.calLabel && ENV.calLabel[e.scene] ? ENV.calLabel[e.scene][l] + '\n' : ''}${e.note[l]}\n${gm(e.map)}` }
     };
     const gcalUrl = (e, l) => { const c = calInfo(e, l); return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(c.title) + '&dates=' + c.s + '/' + c.e + '&ctz=Asia%2FKolkata&details=' + encodeURIComponent(c.desc) + '&location=' + encodeURIComponent(c.loc) };
     const icsEvent = (e, l) => { const c = calInfo(e, l); return ['BEGIN:VEVENT', `UID:${e.scene}-${c.s.slice(0, 8)}@wedding-invitation`, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), `DTSTART;TZID=Asia/Kolkata:${c.s}`, `DTEND;TZID=Asia/Kolkata:${c.e}`, `SUMMARY:${icsEsc(c.title)}`, `LOCATION:${icsEsc(c.loc)}`, `DESCRIPTION:${icsEsc(c.desc)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(c.title)}`, 'TRIGGER:-PT1H', 'END:VALARM', 'END:VEVENT'] };
@@ -2505,7 +2507,7 @@
       const fmt = s => new Date(s).toLocaleString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
       $('#cdT').textContent = t(auto ? CD.tAuto : one ? CD.tOne : CD.tAll);
       $('#cdP').textContent = t(one ? CD.pOne : CD.pAll);
-      $('#cdL').innerHTML = list.map(e => `<li><span>${esc(e.name[l])}</span><span>${esc(fmt(ENV.calTimes[e.scene][0]))}</span></li>`).join('');
+      $('#cdL').innerHTML = list.map(e => `<li><span>${esc(e.name[l])}</span><span>${esc(ENV.calLabel && ENV.calLabel[e.scene] ? new Date(ENV.calTimes[e.scene][0]).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short' }) + ', ' + ENV.calLabel[e.scene][l] : fmt(ENV.calTimes[e.scene][0]))}</span></li>`).join('');
       const B = (a, txt, c = '') => `<button type="button" data-a="${a}" class="${c}">${esc(txt)}</button>`;
       $('#cdA').innerHTML = isTouchDev ? B('ics', t(one ? CD.add : CD.addAll)) + B('no', t(CD.no), 'no')
         : (one ? B('g', 'Google Calendar') : '') + B('ics', t(CD.ics)) + B('no', t(CD.no), 'no');
